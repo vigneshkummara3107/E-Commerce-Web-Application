@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Reset Password - SmartCart</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* BODY */
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+    url("/static/bg.jpg.avif") no-repeat center/cover;
+}
+
+/* CONTAINER */
+.wrapper{
+    width:100%;
+    max-width:420px;
+
+    background:rgba(255,255,255,0.10);
+    backdrop-filter:blur(12px);
+
+    border-radius:28px;
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    box-shadow:0 25px 60px rgba(0,0,0,0.45);
+
+    padding:30px 24px;
+
+    color:white;
+}
+
+/* LOGO */
+.logo{
+    text-align:center;
+    margin-bottom:18px;
+}
+
+.logo h2{
+    font-size:24px;
+    font-weight:700;
+}
+
+.logo i{
+    color:#60a5fa;
+}
+
+/* HEADING */
+.heading{
+    text-align:center;
+    margin-bottom:22px;
+}
+
+.heading h3{
+    font-size:24px;
+    margin-bottom:6px;
+}
+
+.heading p{
+    color:#ddd;
+    font-size:13px;
+    line-height:1.6;
+}
+
+/* FLASH */
+.flash{
+    padding:10px;
+    border-radius:10px;
+    margin-bottom:12px;
+    text-align:center;
+    font-size:12px;
+}
+
+.flash.success{
+    background:#22c55e;
+}
+
+.flash.danger{
+    background:#ef4444;
+}
+
+.flash.warning{
+    background:#f59e0b;
+}
+
+/* FORM */
+.form-group{
+    margin-bottom:16px;
+}
+
+label{
+    display:block;
+    margin-bottom:6px;
+    font-size:13px;
+    color:#eee;
+}
+
+/* INPUT */
+.input-box{
+    position:relative;
+}
+
+.input-box i{
+    position:absolute;
+    left:14px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#ddd;
+    font-size:13px;
+}
+
+input{
+    width:100%;
+
+    padding:12px 14px 12px 40px;
+
+    border:none;
+    outline:none;
+
+    border-radius:14px;
+
+    background:rgba(255,255,255,0.18);
+
+    color:white;
+
+    font-size:13px;
+}
+
+input::placeholder{
+    color:#eee;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+
+    padding:12px;
+
+    border:none;
+    border-radius:18px;
+
+    background:#ff4b5c;
+
+    color:white;
+
+    font-size:14px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff2e44;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 10px 25px rgba(255,75,92,0.45);
+}
+
+button:active{
+    transform:scale(0.97);
+}
+
+/* BACK */
+.back{
+    text-align:center;
+    margin-top:18px;
+    font-size:13px;
+}
+
+.back a{
+    color:#60a5fa;
+    text-decoration:none;
+    font-weight:600;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- LOGO -->
+    <div class="logo">
+        <h2>
+            <i class="fa-solid fa-cart-shopping"></i>
+            SmartCart
+        </h2>
+    </div>
+
+    <!-- HEADING -->
+    <div class="heading">
+        <h3>Reset Password</h3>
+
+        <p>
+            Create a strong new password
+            for your SmartCart account
+        </p>
+    </div>
+
+    <!-- FLASH -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <!-- FORM -->
+    <form method="POST">
+
+        <div class="form-group">
+
+            <label>New Password</label>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter new password"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Confirm Password</label>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+                    type="password"
+                    name="confirm_password"
+                    placeholder="Confirm new password"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+        <button type="submit">
+            Reset Password
+        </button>
+
+    </form>
+
+    <!-- BACK -->
+    <div class="back">
+        <a href="/user-login">
+            ← Back To Login
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

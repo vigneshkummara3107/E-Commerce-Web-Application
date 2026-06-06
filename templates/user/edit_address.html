@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Edit Address - SmartCart</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    min-height:100vh;
+    color:#1e293b;
+
+    display:flex;
+    flex-direction:column;
+}
+
+/* NAVBAR */
+.navbar{
+    width:100%;
+
+    background:white;
+
+    padding:18px 7%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    box-shadow:0 2px 15px rgba(0,0,0,0.05);
+
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    font-size:34px;
+    font-weight:700;
+}
+
+.logo span{
+    color:#ff6b00;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:28px;
+}
+
+.nav-links a{
+    text-decoration:none;
+
+    color:#1e293b;
+
+    font-size:17px;
+    font-weight:500;
+
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#2563eb;
+}
+
+/* MAIN */
+.container{
+    width:100%;
+    max-width:700px;
+
+    margin:auto;
+
+    padding:40px 20px;
+}
+
+/* CARD */
+.card{
+    background:white;
+
+    border-radius:24px;
+
+    padding:32px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,0.05);
+}
+
+/* HEADING */
+.card h2{
+    font-size:30px;
+
+    margin-bottom:25px;
+
+    color:#111827;
+
+    text-align:center;
+}
+
+/* FORM */
+.form-group{
+    margin-bottom:18px;
+}
+
+label{
+    display:block;
+
+    margin-bottom:8px;
+
+    font-size:14px;
+    font-weight:600;
+
+    color:#374151;
+}
+
+input,
+textarea{
+    width:100%;
+
+    padding:15px 16px;
+
+    border:1px solid #cbd5e1;
+
+    border-radius:14px;
+
+    font-size:15px;
+
+    outline:none;
+
+    transition:0.3s;
+}
+
+input:focus,
+textarea:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 0 4px rgba(37,99,235,0.1);
+}
+
+textarea{
+    resize:none;
+    min-height:100px;
+}
+
+/* BUTTONS */
+.btn-group{
+    display:flex;
+    gap:14px;
+
+    margin-top:10px;
+}
+
+.btn{
+    flex:1;
+
+    border:none;
+
+    padding:14px;
+
+    border-radius:16px;
+
+    font-size:15px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    text-decoration:none;
+
+    text-align:center;
+
+    transition:0.3s;
+}
+
+/* UPDATE BUTTON */
+.update-btn{
+    background:#ff3d4f;
+    color:white;
+}
+
+.update-btn:hover{
+    background:#e11d48;
+}
+
+/* CANCEL BUTTON */
+.cancel-btn{
+    background:#64748b;
+    color:white;
+}
+
+.cancel-btn:hover{
+    background:#475569;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:18px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+
+        gap:16px;
+    }
+
+    .logo{
+        font-size:28px;
+    }
+
+    .container{
+        padding:20px 14px;
+    }
+
+    .card{
+        padding:24px;
+    }
+
+    .card h2{
+        font-size:24px;
+    }
+
+    .btn-group{
+        flex-direction:column;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+    <div class="logo">
+        <i class="bi bi-cart3"></i>
+        Smart<span>Cart</span>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/user-dashboard">
+            <i class="bi bi-house-fill"></i> Dashboard
+        </a>
+
+        <a href="/user/products">
+            <i class="bi bi-bag"></i> Products
+        </a>
+
+        <a href="/user/profile">
+            <i class="bi bi-person-circle"></i> Profile
+        </a>
+
+        <a href="/user/cart">
+            <i class="bi bi-cart-fill"></i> Cart
+        </a>
+
+        <a href="/user-logout">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+
+    </div>
+
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+    <div class="card">
+
+        <h2>Edit Address</h2>
+
+        <form method="POST">
+
+            <div class="form-group">
+                <label>Full Name</label>
+
+                <input
+                    type="text"
+                    name="full_name"
+                    value="{{ address.full_name }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+
+                <input
+                    type="text"
+                    name="phone"
+                    value="{{ address.phone }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Address</label>
+
+                <textarea
+                    name="address"
+                    required
+                >{{ address.address }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>City</label>
+
+                <input
+                    type="text"
+                    name="city"
+                    value="{{ address.city }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>State</label>
+
+                <input
+                    type="text"
+                    name="state"
+                    value="{{ address.state }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Pincode</label>
+
+                <input
+                    type="text"
+                    name="pincode"
+                    value="{{ address.pincode }}"
+                    required
+                >
+            </div>
+
+            <div class="btn-group">
+
+                <button type="submit" class="btn update-btn">
+                    Update Address
+                </button>
+
+                <a href="/add-address" class="btn cancel-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

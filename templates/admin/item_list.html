@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products - SmartCart</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f6f6f6;
+}
+
+/* NAVBAR */
+.navbar{
+    width:100%;
+    padding:15px 8%;
+    background:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+
+.logo{
+    font-weight:600;
+    font-size:20px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.nav-links a{
+    margin-left:15px;
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+}
+
+.nav-links a:hover{
+    color:#2575fc;
+}
+
+/* MAIN */
+.main{
+    padding:30px;
+    max-width:1100px;
+    margin:auto;
+}
+
+/* HEADER */
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+/* SEARCH */
+.search-box{
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* TABLE */
+.table-box{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.table th{
+    background:#2563eb;
+    color:white;
+}
+
+/* IMAGE */
+.product-img{
+    width:55px;
+    height:55px;
+    border-radius:8px;
+    object-fit:cover;
+}
+
+/* BUTTON */
+.btn-custom{
+    background:#2563eb;
+    color:white;
+    border-radius:8px;
+    border:none;
+}
+
+.btn-custom:hover{
+    background:#1d4ed8;
+}
+
+/* ACTION ICONS */
+.action-btn{
+    margin-right:5px;
+    text-decoration:none;
+    font-size:18px;
+}
+
+.view{ color:#2563eb; }
+.update{ color:#f59e0b; }
+.delete{ color:#ef4444; }
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">
+        <i class="bi bi-cart3"></i> SmartCart
+    </div>
+
+    <div class="nav-links">
+        <a href="/admin-dashboard">Dashboard</a>
+        <a href="/admin/add-item">Add Product</a>
+        <a href="/admin/item-list">Products</a>
+        <a href="/admin/profile">Profile</a>
+        <a href="/admin-logout">Logout</a>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <!-- HEADER -->
+    <div class="topbar">
+        <h4>Products</h4>
+        <a href="/admin/add-item" class="btn btn-custom btn-sm">
+            <i class="bi bi-plus-circle"></i> Add Product
+        </a>
+    </div>
+
+    <!-- FLASH -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for msg_type, message in messages %}
+    <div class="alert alert-success text-center">{{ message }}</div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <!-- SEARCH -->
+    <form method="GET" action="/admin/item-list" class="search-box row g-2">
+
+        <div class="col-md-5">
+            <input type="text" name="search" class="form-control" placeholder="Search product..." value="{{ search }}">
+        </div>
+
+        <div class="col-md-4">
+            <select name="category" class="form-control">
+                <option value="">All Categories</option>
+                {% for cat in categories %}
+                <option value="{{ cat.category }}" {% if category == cat.category %}selected{% endif %}>
+                    {{ cat.category }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <button class="btn btn-custom w-100">Search</button>
+        </div>
+
+    </form>
+
+    <!-- TABLE -->
+    <div class="table-box">
+
+        <table class="table align-middle mb-0">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td>{{ product.product_id }}</td>
+
+                    <td>
+                        <img src="/static/uploads/product_images/{{ product.image }}" class="product-img">
+                    </td>
+
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.category }}</td>
+                    <td>₹{{ product.price }}</td>
+
+                    <td>
+                        <a href="/admin/view-item/{{ product.product_id }}" class="action-btn view">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                        <a href="/admin/update-item/{{ product.product_id }}" class="action-btn update">
+                            <i class="bi bi-pencil-square"></i>
+                        </a>
+                        <a href="/admin/delete-item/{{ product.product_id }}" class="action-btn delete"
+                           onclick="return confirm('Delete this product?')">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

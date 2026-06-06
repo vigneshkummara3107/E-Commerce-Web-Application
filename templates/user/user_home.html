@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>User Dashboard - SmartCart</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    min-height:100vh;
+}
+
+/* NAVBAR */
+.navbar{
+    width:100%;
+    background:white;
+
+    padding:18px 7%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    box-shadow:0 2px 15px rgba(0,0,0,0.05);
+
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    font-size:34px;
+    font-weight:700;
+}
+
+.logo span{
+    color:#ff6b00;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:28px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#1e293b;
+
+    font-size:17px;
+    font-weight:500;
+
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#2563eb;
+}
+
+/* MAIN */
+.main{
+    width:100%;
+    max-width:1450px;
+
+    margin:auto;
+
+    padding:30px 20px;
+}
+
+/* ALERT */
+.alert-box{
+    background:#ecfdf3;
+    border:2px solid #9ae6b4;
+
+    color:#15803d;
+
+    padding:18px 22px;
+
+    border-radius:16px;
+
+    font-size:20px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:35px;
+}
+
+/* WELCOME */
+.welcome{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.welcome h1{
+    font-size:58px;
+    font-weight:700;
+    color:#0f172a;
+    margin-bottom:12px;
+}
+
+.welcome p{
+    font-size:24px;
+    color:#64748b;
+}
+
+/* STATS */
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+
+    margin-bottom:45px;
+}
+
+.stat-card{
+    background:white;
+
+    border-radius:22px;
+
+    padding:28px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,0.06);
+
+    display:flex;
+    align-items:center;
+    gap:20px;
+
+    transition:0.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-5px);
+}
+
+.stat-icon{
+    width:95px;
+    height:95px;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:42px;
+}
+
+.purple{
+    background:#efe4ff;
+    color:#7c3aed;
+}
+
+.green{
+    background:#dcfce7;
+    color:#16a34a;
+}
+
+.blue{
+    background:#dbeafe;
+    color:#2563eb;
+}
+
+.orange{
+    background:#ffedd5;
+    color:#ea580c;
+}
+
+.stat-content h3{
+    font-size:18px;
+    color:#475569;
+    margin-bottom:10px;
+}
+
+.stat-content h2{
+    font-size:50px;
+    font-weight:700;
+}
+
+.stat-content p{
+    color:#64748b;
+    font-size:18px;
+}
+
+/* SECTION */
+.section-title{
+    font-size:40px;
+    font-weight:700;
+    margin-bottom:25px;
+
+    color:#0f172a;
+}
+
+/* CATEGORY */
+.categories{
+    display:grid;
+    grid-template-columns:repeat(8,1fr);
+    gap:18px;
+
+    margin-bottom:45px;
+}
+
+.category-box{
+    background:white;
+
+    border-radius:18px;
+
+    padding:20px;
+
+    text-align:center;
+
+    box-shadow:0 5px 18px rgba(0,0,0,0.05);
+
+    transition:0.3s;
+
+    text-decoration:none;
+    color:#2563eb;
+}
+
+.category-box:hover{
+    transform:translateY(-4px);
+    background:#2563eb;
+    color:white;
+}
+
+.category-box i{
+    font-size:34px;
+    margin-bottom:10px;
+    display:block;
+}
+
+.category-box h5{
+    font-size:18px;
+}
+
+/* ACTIONS */
+.actions{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.action-card{
+    background:white;
+
+    border-radius:24px;
+
+    padding:35px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,0.06);
+
+    transition:0.3s;
+}
+
+.action-card:hover{
+    transform:translateY(-5px);
+}
+
+.action-icon{
+    width:110px;
+    height:110px;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:50px;
+
+    margin-bottom:20px;
+}
+
+.action-card h3{
+    font-size:36px;
+    font-weight:700;
+    margin-bottom:10px;
+
+    color:#0f172a;
+}
+
+.action-card p{
+    font-size:22px;
+    color:#64748b;
+
+    line-height:1.6;
+
+    margin-bottom:25px;
+}
+
+/* BUTTON */
+.btn-custom{
+    display:inline-block;
+
+    padding:14px 30px;
+
+    border-radius:14px;
+
+    background:#ff3d4f;
+
+    color:white;
+
+    font-size:20px;
+    font-weight:600;
+
+    text-decoration:none;
+
+    transition:0.3s;
+}
+
+.btn-custom:hover{
+    background:#e11d48;
+    color:white;
+}
+
+/* FOOTER */
+.footer{
+    margin-top:60px;
+
+    background:#071126;
+
+    color:white;
+
+    text-align:center;
+
+    padding:22px;
+
+    font-size:18px;
+}
+
+/* RESPONSIVE */
+@media(max-width:1200px){
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .categories{
+        grid-template-columns:repeat(4,1fr);
+    }
+
+    .actions{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:18px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap: 16px;
+    }
+
+    .welcome h1{
+        font-size:42px;
+    }
+
+    .welcome p{
+        font-size:18px;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .categories{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .section-title{
+        font-size:30px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+    <div class="logo">
+        <i class="bi bi-cart3"></i>
+        Smart<span>Cart</span>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/user-dashboard">
+            <i class="bi bi-house-fill"></i> Dashboard
+        </a>
+
+        <a href="/user/products">
+            <i class="bi bi-bag"></i> Products
+        </a>
+
+        <a href="/user/profile">
+            <i class="bi bi-person-circle"></i> Profile
+        </a>
+
+        <a href="/user/cart">
+            <i class="bi bi-cart-fill"></i> Cart
+        </a>
+
+        <a href="/user/my-orders" class="active">
+            <i class="bi bi-bag-check"></i>
+            My Orders
+        </a>
+
+        <a href="/user-logout">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+
+    </div>
+
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <!-- ALERT -->
+    <div class="alert-box">
+
+        <div>
+            <i class="bi bi-check-circle-fill"></i>
+            Welcome back! You have successfully logged in.
+        </div>
+
+        <div>
+            <i class="bi bi-x-lg"></i>
+        </div>
+
+    </div>
+
+    <!-- WELCOME -->
+    <div class="welcome">
+
+        <h1>
+            Welcome, {{ user_name }} 👋
+        </h1>
+
+        <p>
+            Browse products, manage your cart and enjoy shopping with SmartCart
+        </p>
+
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+
+        <!-- CART -->
+        <div class="stat-card">
+
+            <div class="stat-icon purple">
+                <i class="bi bi-cart"></i>
+            </div>
+
+            <div class="stat-content">
+
+                <h3>Cart Items</h3>
+
+                <h2>{{ cart_count }}</h2>
+
+                <p>Items in your cart</p>
+
+            </div>
+
+        </div>
+
+        <!-- SAVED -->
+        <div class="stat-card">
+
+            <div class="stat-icon green">
+                <i class="bi bi-wallet2"></i>
+            </div>
+
+            <div class="stat-content">
+
+                <h3>Saved Amount</h3>
+
+                <h2>₹{{ saved_amount }}</h2>
+
+                <p>Total amount saved</p>
+
+            </div>
+
+        </div>
+
+        <!-- MEMBER -->
+        <div class="stat-card">
+
+            <div class="stat-icon blue">
+                <i class="bi bi-calendar3"></i>
+            </div>
+
+            <div class="stat-content">
+
+                <h3>Member Since</h3>
+
+                <h2>{{ member_since }}</h2>
+
+                <p>Shopping with us</p>
+
+            </div>
+
+        </div>
+
+        <!-- ORDERS -->
+        <div class="stat-card">
+
+            <div class="stat-icon orange">
+                <i class="bi bi-tags"></i>
+            </div>
+
+            <div class="stat-content">
+
+                <h3>Total Orders</h3>
+
+                <h2>{{ total_orders }}</h2>
+
+                <p>Orders placed</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CATEGORY -->
+    <h2 class="section-title">
+        <i class="bi bi-tags"></i>
+        Browse Categories
+    </h2>
+
+    <div class="categories">
+
+    <a href="/user/products" class="category-box">
+        <i class="bi bi-grid"></i>
+        <h5>All Products</h5>
+    </a>
+
+    <a href="/user/products?category=Electronics" class="category-box">
+        <i class="bi bi-pc-display"></i>
+        <h5>Electronics</h5>
+    </a>
+
+    <a href="/user/products?category=Fashion" class="category-box">
+        <i class="bi bi-bag"></i>
+        <h5>Fashion</h5>
+    </a>
+
+    <a href="/user/products?category=Home" class="category-box">
+        <i class="bi bi-house"></i>
+        <h5>Home</h5>
+    </a>
+
+    <a href="/user/products?category=Books" class="category-box">
+        <i class="bi bi-book"></i>
+        <h5>Books</h5>
+    </a>
+
+    <a href="/user/products?category=Beauty" class="category-box">
+        <i class="bi bi-heart"></i>
+        <h5>Beauty</h5>
+    </a>
+
+    <a href="/user/products?category=Sports" class="category-box">
+        <i class="bi bi-dribbble"></i>
+        <h5>Sports</h5>
+    </a>
+
+    <a href="/user/products?category=Toys" class="category-box">
+        <i class="bi bi-controller"></i>
+        <h5>Toys</h5>
+    </a>
+
+</div>
+
+    <!-- ACTIONS -->
+    <div class="actions">
+
+        <!-- PRODUCTS -->
+        <div class="action-card">
+
+            <div class="action-icon purple">
+                <i class="bi bi-bag"></i>
+            </div>
+
+            <h3>Browse Products</h3>
+
+            <p>
+                Discover latest products and special offers
+            </p>
+
+            <a href="/user/products" class="btn-custom">
+                Shop Now
+            </a>
+
+        </div>
+
+        <!-- CART -->
+        <div class="action-card">
+
+            <div class="action-icon orange">
+                <i class="bi bi-cart"></i>
+            </div>
+
+            <h3>My Cart</h3>
+
+            <p>
+                View and manage items in your cart
+            </p>
+
+            <a href="/user/cart" class="btn-custom">
+                Open Cart
+            </a>
+
+        </div>
+
+        <!-- PROFILE -->
+        <div class="action-card">
+
+            <div class="action-icon blue">
+                <i class="bi bi-person"></i>
+            </div>
+
+            <h3>My Profile</h3>
+
+            <p>
+                Update your details and manage your account
+            </p>
+
+            <a href="/user/profile" class="btn-custom">
+                Open Profile
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2026 SmartCart. All Rights Reserved.
+</div>
+
+</body>
+</html>

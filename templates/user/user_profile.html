@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>User Profile - SmartCart</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    min-height:100vh;
+    color:#1e293b;
+}
+
+/* NAVBAR */
+.navbar{
+    width:100%;
+    background:white;
+
+    padding:18px 7%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    box-shadow:0 2px 15px rgba(0,0,0,0.05);
+
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    font-size:34px;
+    font-weight:700;
+}
+
+.logo span{
+    color:#ff6b00;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:28px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#1e293b;
+
+    font-size:17px;
+    font-weight:500;
+
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#2563eb;
+}
+
+/* MAIN */
+.profile-wrapper{
+    max-width:1400px;
+    margin:40px auto;
+    padding:0 20px;
+}
+
+/* PROFILE LAYOUT */
+.profile-layout{
+    display:grid;
+    grid-template-columns:340px 1fr;
+    gap:30px;
+}
+
+/* LEFT CARD */
+.profile-card{
+    background:white;
+
+    border-radius:24px;
+
+    padding:35px 25px;
+
+    text-align:center;
+
+    box-shadow:0 8px 25px rgba(0,0,0,0.06);
+}
+
+.avatar{
+    width:140px;
+    height:140px;
+
+    border-radius:50%;
+
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+
+    font-size:52px;
+    font-weight:700;
+
+    margin:auto auto 20px;
+
+    overflow:hidden;
+
+    border:5px solid #dbeafe;
+}
+
+.avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.profile-card h2{
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.profile-card p{
+    color:#64748b;
+    font-size:16px;
+    margin-bottom:18px;
+}
+
+.badge{
+    display:inline-block;
+
+    background:#dcfce7;
+    color:#166534;
+
+    padding:10px 18px;
+
+    border-radius:30px;
+
+    font-size:14px;
+    font-weight:600;
+}
+
+.quick-info{
+    margin-top:30px;
+
+    text-align:left;
+
+    border-top:1px solid #e5e7eb;
+
+    padding-top:25px;
+}
+
+.quick-info div{
+    margin-bottom:16px;
+    font-size:16px;
+}
+
+.quick-info strong{
+    color:#0f172a;
+}
+
+/* RIGHT CARD */
+.form-card{
+    background:white;
+
+    border-radius:24px;
+
+    overflow:hidden;
+
+    box-shadow:0 8px 25px rgba(0,0,0,0.06);
+}
+
+/* HEADER */
+.form-header{
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+
+    color:white;
+
+    padding:28px 35px;
+}
+
+.form-header h3{
+    font-size:32px;
+    margin-bottom:6px;
+}
+
+.form-header p{
+    font-size:16px;
+}
+
+/* BODY */
+.form-body{
+    padding:35px;
+}
+
+.form-group{
+    margin-bottom:24px;
+}
+
+label{
+    display:block;
+
+    margin-bottom:10px;
+
+    font-size:16px;
+    font-weight:600;
+}
+
+input,
+textarea{
+    width:100%;
+
+    padding:15px 16px;
+
+    border:1px solid #cbd5e1;
+
+    border-radius:14px;
+
+    font-size:16px;
+
+    outline:none;
+
+    transition:0.3s;
+}
+
+input:focus,
+textarea:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 0 4px rgba(37,99,235,0.1);
+}
+
+textarea{
+    min-height:120px;
+    resize:vertical;
+}
+
+.readonly{
+    background:#f8fafc;
+}
+
+.small-text{
+    margin-top:6px;
+
+    font-size:13px;
+
+    color:#64748b;
+}
+
+/* BUTTONS */
+.btn-row{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+}
+
+.save-btn{
+    border:none;
+
+    background:#ff3d4f;
+
+    color:white;
+
+    padding:14px 28px;
+
+    border-radius:14px;
+
+    font-size:16px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.save-btn:hover{
+    background:#e11d48;
+}
+
+.cancel-btn{
+    text-decoration:none;
+
+    border:1px solid #cbd5e1;
+
+    color:#1e293b;
+
+    padding:14px 28px;
+
+    border-radius:14px;
+
+    font-size:16px;
+    font-weight:600;
+
+    transition:0.3s;
+}
+
+.cancel-btn:hover{
+    background:#f1f5f9;
+}
+
+/* FOOTER */
+.footer{
+    margin-top:50px;
+
+    background:#071126;
+
+    color:white;
+
+    text-align:center;
+
+    padding:24px;
+}
+
+.footer p{
+    margin:5px 0;
+}
+
+/* MOBILE */
+@media(max-width:992px){
+
+    .profile-layout{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:18px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .logo{
+        font-size:30px;
+    }
+
+    .form-header h3{
+        font-size:26px;
+    }
+
+    .form-body{
+        padding:25px;
+    }
+
+    .btn-row{
+        flex-direction:column;
+    }
+
+    .save-btn,
+    .cancel-btn{
+        width:100%;
+        text-align:center;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+    <div class="logo">
+        <i class="bi bi-cart3"></i>
+        Smart<span>Cart</span>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/user-dashboard">
+            <i class="bi bi-house-fill"></i> Dashboard
+        </a>
+
+        <a href="/user/products">
+            <i class="bi bi-bag"></i> Products
+        </a>
+
+        <a href="/user/profile">
+            <i class="bi bi-person-circle"></i> Profile
+        </a>
+
+        <a href="/user/cart">
+            <i class="bi bi-cart-fill"></i> Cart
+        </a>
+
+        <a href="/user/my-orders" class="active">
+            <i class="bi bi-bag-check"></i>
+            My Orders
+        </a>
+
+        <a href="/user-logout">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+
+    </div>
+
+</div>
+
+<!-- PROFILE -->
+<div class="profile-wrapper">
+
+    <div class="profile-layout">
+
+        <!-- LEFT -->
+        <div class="profile-card">
+
+            <div class="avatar">
+
+                {% if user.profile_image %}
+                    <img src="/static/uploads/user_profiles/{{ user.profile_image }}" alt="Profile">
+                {% else %}
+                    {{ user.name[0]|upper }}
+                {% endif %}
+
+            </div>
+
+            <h2>{{ user.name }}</h2>
+
+            <p>{{ user.email }}</p>
+
+            <span class="badge">
+                Active User
+            </span>
+
+            <div class="quick-info">
+
+                <div>
+                    <strong>User ID:</strong>
+                    {{ user.user_id }}
+                </div>
+
+                <div>
+                    <strong>Status:</strong>
+                    Logged In
+                </div>
+
+                <div>
+                    <strong>Account:</strong>
+                    SmartCart Member
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="form-card">
+
+            <div class="form-header">
+
+                <h3>Manage Profile</h3>
+
+                <p>
+                    Update your personal details and profile image
+                </p>
+
+            </div>
+
+            <div class="form-body">
+
+                <form method="POST" action="/user/profile" enctype="multipart/form-data">
+
+                    <div class="form-group">
+
+                        <label>Full Name</label>
+
+                        <input
+                            type="text"
+                            name="name"
+                            value="{{ user.name }}"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Email Address</label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            value="{{ user.email }}"
+                            readonly
+                            class="readonly"
+                        >
+
+                        <div class="small-text">
+                            Email is read-only for account safety.
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>New Password</label>
+
+                        <input
+                            type="password"
+                            name="password"
+                            placeholder="Enter new password"
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Upload Profile Image</label>
+
+                        <input
+                            type="file"
+                            name="profile_image"
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Address</label>
+
+                        <textarea
+                            name="address"
+                            placeholder="Enter your address"
+                        ></textarea>
+
+                    </div>
+
+                    <div class="btn-row">
+
+                        <button type="submit" class="save-btn">
+                            💾 Save Changes
+                        </button>
+
+                        <a href="/user-dashboard" class="cancel-btn">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+
+    <p>© 2026 SmartCart. All Rights Reserved.</p>
+
+    <p>Made with ❤️ for online shopping</p>
+
+</div>
+
+</body>
+</html>

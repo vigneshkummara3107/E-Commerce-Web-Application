@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Login - SmartCart</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* BODY */
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+    url("/static/bg.jpg.avif") no-repeat center/cover;
+}
+
+/* MAIN CONTAINER */
+.wrapper{
+    width:62%;
+    max-width:760px;
+    height:390px;
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(8px);
+
+    border-radius:28px;
+    overflow:hidden;
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    box-shadow:0 25px 60px rgba(0,0,0,0.45);
+}
+
+/* LEFT PANEL */
+.brand-panel{
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    padding:24px 22px;
+    color:white;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+/* LOGO */
+.brand-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+
+    padding:8px 20px;
+
+    background:rgba(255,255,255,0.15);
+
+    border-radius:40px;
+
+    font-size:15px;
+    font-weight:600;
+
+    width:fit-content;
+
+    margin-bottom:10px;
+}
+
+.brand-badge i{
+    font-size:18px;
+}
+
+/* LEFT CONTENT */
+.brand-panel h1{
+    font-size:18px;
+    line-height:1.4;
+    margin-bottom:10px;
+}
+
+.brand-panel p{
+    font-size:12px;
+    line-height:1.7;
+    color:#e8edff;
+}
+
+/* FEATURES */
+.feature-list{
+    margin-top:18px;
+
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.feature{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    font-size:12px;
+}
+
+.feature i{
+    width:36px;
+    height:36px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,0.15);
+
+    font-size:14px;
+}
+
+/* RIGHT PANEL */
+.form-panel{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(12px);
+
+    padding:22px 22px;
+
+    color:white;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+/* LOGO */
+.logo{
+    text-align:center;
+    margin-bottom:8px;
+}
+
+.logo h2{
+    font-size:20px;
+    font-weight:700;
+}
+
+.logo i{
+    color:#60a5fa;
+}
+
+/* HEADING */
+.heading{
+    text-align:center;
+    margin-bottom:16px;
+}
+
+.heading h3{
+    font-size:18px;
+    margin-bottom:4px;
+}
+
+.heading p{
+    color:#ddd;
+    font-size:11px;
+}
+
+/* FLASH */
+.flash{
+    padding:8px;
+    border-radius:8px;
+    margin-bottom:10px;
+    text-align:center;
+    font-size:11px;
+}
+
+.flash.success{
+    background:#22c55e;
+}
+
+.flash.danger{
+    background:#ef4444;
+}
+
+.flash.warning{
+    background:#f59e0b;
+}
+
+/* FORM */
+.form-group{
+    margin-bottom:12px;
+}
+
+label{
+    display:block;
+    margin-bottom:5px;
+    font-size:12px;
+    color:#eee;
+}
+
+/* INPUT */
+.input-box{
+    position:relative;
+}
+
+.input-box i{
+    position:absolute;
+    left:14px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#ddd;
+    font-size:12px;
+}
+
+input{
+    width:100%;
+
+    padding:9px 12px 9px 36px;
+
+    border:none;
+    outline:none;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,0.18);
+
+    color:white;
+
+    font-size:12px;
+}
+
+input::placeholder{
+    color:#eee;
+}
+
+/* FORGOT */
+.extra{
+    text-align:right;
+    margin-bottom:12px;
+}
+
+.extra a{
+    color:#60a5fa;
+    text-decoration:none;
+    font-size:11px;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+
+    padding:9px;
+
+    border:none;
+    border-radius:16px;
+
+    background:#ff4b5c;
+
+    color:white;
+
+    font-size:12px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff2e44;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 10px 25px rgba(255,75,92,0.45);
+}
+
+button:active{
+    transform:scale(0.97);
+}
+
+/* DIVIDER */
+.divider{
+    margin:14px 0;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#ddd;
+    font-size:11px;
+}
+
+.divider::before,
+.divider::after{
+    content:'';
+    flex:1;
+    height:1px;
+    background:rgba(255,255,255,0.2);
+}
+
+/* SIGNUP */
+.signup{
+    text-align:center;
+    font-size:12px;
+}
+
+.signup a{
+    color:#60a5fa;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+
+    .wrapper{
+        grid-template-columns:1fr;
+        height:auto;
+        width:95%;
+    }
+
+    .brand-panel{
+        display:none;
+    }
+
+    .form-panel{
+        padding:28px 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- LEFT PANEL -->
+    <div class="brand-panel">
+
+        <div class="brand-badge">
+            <i class="fa-solid fa-cart-shopping"></i>
+            SmartCart
+        </div>
+
+        <h1>Welcome Back 👋</h1>
+
+        <p>
+            Login to continue shopping, track your orders
+            and explore amazing products on SmartCart.
+        </p>
+
+        <div class="feature-list">
+
+            <div class="feature">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span>Easy Shopping Experience</span>
+            </div>
+
+            <div class="feature">
+                <i class="fa-solid fa-tags"></i>
+                <span>Latest Offers & Discounts</span>
+            </div>
+
+            <div class="feature">
+                <i class="fa-solid fa-user-check"></i>
+                <span>Manage Your Account Easily</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="form-panel">
+
+        <div class="heading">
+            <h3>User Login</h3>
+            <p>Sign in to continue shopping</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="/user-login">
+
+            <div class="form-group">
+
+                <label>Email Address</label>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Password</label>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div class="extra">
+                <a href="/user-forgot-password">
+                    Forgot Password?
+                </a>
+            </div>
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+        <div class="divider">
+            or
+        </div>
+
+        <div class="signup">
+            New to SmartCart?
+            <a href="/user-register">
+                Create Account
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

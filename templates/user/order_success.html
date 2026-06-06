@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Order Successful - SmartCart</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    min-height:100vh;
+    color:#1e293b;
+
+    display:flex;
+    flex-direction:column;
+}
+
+/* NAVBAR */
+.navbar{
+    width:100%;
+    background:white;
+
+    padding:18px 7%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    box-shadow:0 2px 15px rgba(0,0,0,0.05);
+
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    font-size:34px;
+    font-weight:700;
+}
+
+.logo span{
+    color:#ff6b00;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:28px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#1e293b;
+
+    font-size:17px;
+    font-weight:500;
+
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#2563eb;
+}
+
+/* MAIN */
+.main-content{
+    flex:1;
+
+    padding:40px 20px;
+}
+
+/* CONTAINER */
+.success-container{
+    max-width:1100px;
+
+    margin:auto;
+
+    background:white;
+
+    border-radius:28px;
+
+    padding:35px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,0.05);
+}
+
+/* SUCCESS ICON */
+.success-icon{
+    width:95px;
+    height:95px;
+
+    margin:0 auto 20px;
+
+    border-radius:50%;
+
+    background:#16a34a;
+
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:42px;
+}
+
+/* HEADING */
+.heading{
+    text-align:center;
+
+    margin-bottom:30px;
+}
+
+.heading h2{
+    font-size:34px;
+
+    color:#16a34a;
+
+    margin-bottom:10px;
+}
+
+.heading p{
+    color:#64748b;
+
+    font-size:16px;
+}
+
+/* ORDER DETAILS */
+.order-details{
+    background:#f8fafc;
+
+    border:1px solid #e2e8f0;
+
+    border-radius:22px;
+
+    padding:25px;
+
+    margin-bottom:35px;
+}
+
+.order-details p{
+    margin-bottom:14px;
+
+    font-size:15px;
+
+    color:#334155;
+
+    line-height:1.7;
+}
+
+.order-details strong{
+    color:#111827;
+}
+
+/* ITEMS */
+.items-list h3{
+    margin-bottom:18px;
+
+    font-size:26px;
+
+    color:#111827;
+}
+
+/* TABLE */
+.table-box{
+    width:100%;
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+
+    overflow:hidden;
+
+    border-radius:18px;
+}
+
+th{
+    background:#111827;
+
+    color:white;
+
+    padding:16px;
+
+    font-size:15px;
+
+    text-align:center;
+}
+
+td{
+    padding:16px;
+
+    border-bottom:1px solid #e2e8f0;
+
+    text-align:center;
+
+    color:#475569;
+}
+
+.product-cell{
+    text-align:left;
+
+    font-weight:600;
+
+    color:#111827;
+}
+
+/* MOBILE ITEMS */
+.mobile-items{
+    display:none;
+}
+
+.mobile-card{
+    background:#fff;
+
+    border:1px solid #e2e8f0;
+
+    border-radius:20px;
+
+    padding:15px;
+
+    margin-bottom:18px;
+
+    display:flex;
+    gap:16px;
+
+    align-items:center;
+
+    box-shadow:0 4px 12px rgba(0,0,0,0.04);
+}
+
+.mobile-card img{
+    width:90px;
+    height:90px;
+
+    object-fit:contain;
+
+    border-radius:14px;
+
+    background:#f8fafc;
+}
+
+.mobile-info h4{
+    font-size:18px;
+
+    margin-bottom:6px;
+}
+
+.mobile-info p{
+    margin:4px 0;
+
+    color:#475569;
+}
+
+.mobile-price{
+    color:#16a34a !important;
+
+    font-size:18px;
+    font-weight:700;
+}
+
+/* BUTTONS */
+.btn-group{
+    margin-top:35px;
+
+    display:flex;
+    justify-content:center;
+
+    gap:18px;
+
+    flex-wrap:wrap;
+}
+
+.btn{
+    text-decoration:none;
+
+    background:#ff3d4f;
+
+    color:white;
+
+    padding:14px 22px;
+
+    border-radius:16px;
+
+    font-size:15px;
+    font-weight:600;
+
+    transition:0.3s;
+
+    min-width:220px;
+
+    text-align:center;
+}
+
+.btn:hover{
+    background:#e11d48;
+
+    transform:translateY(-2px);
+}
+
+.orders-btn{
+    background:#2563eb;
+}
+
+.orders-btn:hover{
+    background:#1d4ed8;
+}
+
+/* FOOTER */
+.footer{
+    background:#071126;
+
+    color:white;
+
+    text-align:center;
+
+    padding:24px;
+}
+
+.footer p{
+    margin:5px 0;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:18px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+
+        gap:16px;
+    }
+
+    .logo{
+        font-size:28px;
+    }
+
+    .success-container{
+        padding:24px 18px;
+    }
+
+    .heading h2{
+        font-size:28px;
+    }
+
+    .table-box{
+        display:none;
+    }
+
+    .mobile-items{
+        display:block;
+    }
+
+    .btn-group{
+        flex-direction:column;
+    }
+
+    .btn{
+        width:100%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+    <div class="logo">
+        <i class="bi bi-cart3"></i>
+        Smart<span>Cart</span>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/user-dashboard">
+            <i class="bi bi-house-fill"></i> Dashboard
+        </a>
+
+        <a href="/user/products">
+            <i class="bi bi-bag"></i> Products
+        </a>
+
+        <a href="/user/cart">
+            <i class="bi bi-cart-fill"></i> Cart
+        </a>
+
+        <a href="/user/my-orders">
+            <i class="bi bi-box-seam"></i> Orders
+        </a>
+
+        <a href="/user/profile">
+            <i class="bi bi-person-circle"></i> Profile
+        </a>
+
+        <a href="/user-logout">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+
+    </div>
+
+</div>
+
+<!-- MAIN -->
+<div class="main-content">
+
+<div class="success-container">
+
+    <!-- SUCCESS ICON -->
+    <div class="success-icon">
+        <i class="bi bi-check-lg"></i>
+    </div>
+
+    <!-- HEADING -->
+    <div class="heading">
+
+        <h2>Order Confirmed!</h2>
+
+        <p>
+            Thank you for shopping with SmartCart.
+            Your order has been placed successfully.
+        </p>
+
+    </div>
+
+    <!-- ORDER DETAILS -->
+    <div class="order-details">
+
+        <p>
+            <strong>Order ID:</strong>
+            {{ order.order_id }}
+        </p>
+
+        <p>
+            <strong>Payment ID:</strong>
+            {{ order.razorpay_payment_id }}
+        </p>
+
+        <p>
+            <strong>Amount Paid:</strong>
+            ₹{{ order.amount }}
+        </p>
+
+        <p>
+            <strong>Order Date:</strong>
+            {{ order.created_at }}
+        </p>
+
+        {% if order.address %}
+        <p>
+            <strong>Delivery Address:</strong><br>
+
+            {{ order.full_name }}<br>
+
+            Phone: {{ order.phone }}<br>
+
+            {{ order.address }},
+            {{ order.city }},
+            {{ order.state }} -
+            {{ order.pincode }}
+        </p>
+        {% endif %}
+
+    </div>
+
+    <!-- ITEMS -->
+    <div class="items-list">
+
+        <h3>Order Summary</h3>
+
+        <!-- DESKTOP TABLE -->
+        <div class="table-box">
+
+            <table>
+
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                </tr>
+
+                {% for it in items %}
+                <tr>
+
+                    <td class="product-cell">
+                        {{ it.product_name }}
+                    </td>
+
+                    <td>
+                        {{ it.quantity }}
+                    </td>
+
+                    <td>
+                        ₹{{ it.price }}
+                    </td>
+
+                </tr>
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+        <!-- MOBILE ITEMS -->
+        <div class="mobile-items">
+
+            {% for it in items %}
+
+            <div class="mobile-card">
+
+                {% if it.image %}
+                <img src="{{ url_for('static', filename='uploads/products/' ~ it.image) }}">
+                {% endif %}
+
+                <div class="mobile-info">
+
+                    <h4>{{ it.product_name }}</h4>
+
+                    <p>Quantity: {{ it.quantity }}</p>
+
+                    <p class="mobile-price">
+                        ₹{{ it.price }}
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="btn-group">
+
+        <a href="/user/products" class="btn">
+            Continue Shopping
+        </a>
+
+        <a href="/user/my-orders" class="btn orders-btn">
+            View My Orders
+        </a>
+
+        <a href="/user/download-invoice/{{ order.order_id }}" class="btn">
+            Download Invoice
+        </a>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+
+    <p>© 2026 SmartCart. All Rights Reserved.</p>
+
+    <p>Made with ❤️ for online shopping</p>
+
+</div>
+
+</body>
+</html>
